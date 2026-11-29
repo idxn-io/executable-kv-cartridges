@@ -1,0 +1,1668 @@
+{
+  "mode": "live",
+  "model_id": "thinkingmachines/TML-d24-varloop-research",
+  "device": "cuda:0",
+  "cartridges": {
+    "lcg_hash": {
+      "path": "/workspace/inkling-live-graft/cartridges/lcg_hash.ikv",
+      "bytes": 14238,
+      "num_instructions": 31,
+      "verifier_status": "verified(llvm2weights:0err,1warn)",
+      "sha256_kv": "6f59f6293294c9d1bb035589122ea08615a649a9dcda02100d100b30b929478f"
+    },
+    "collatz_steps": {
+      "path": "/workspace/inkling-live-graft/cartridges/collatz_steps.ikv",
+      "bytes": 12917,
+      "num_instructions": 28,
+      "verifier_status": "verified(llvm2weights:0err,1warn)",
+      "sha256_kv": "7a7997cc9d45bce6cd03c199803767e581a8086696c6bb0d6be7a01a96f48786"
+    },
+    "gcd": {
+      "path": "/workspace/inkling-live-graft/cartridges/gcd.ikv",
+      "bytes": 11981,
+      "num_instructions": 26,
+      "verifier_status": "verified(llvm2weights:0err,1warn)",
+      "sha256_kv": "f6f06239da54d7be9ecb3192e81be305dc6bc2b9dd044248fa6f56e186a72083"
+    },
+    "poly_mod": {
+      "path": "/workspace/inkling-live-graft/cartridges/poly_mod.ikv",
+      "bytes": 13788,
+      "num_instructions": 30,
+      "verifier_status": "verified(llvm2weights:0err,1warn)",
+      "sha256_kv": "edf7a9a70d5a4d900d0bba251e987b904b5337c2d20691cb7a36ce20105b0fe5"
+    }
+  },
+  "digit_token_ids": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "proof1_stock_baseline": {
+    "overall_correct": 5,
+    "overall_total": 20,
+    "overall_accuracy": 0.25,
+    "per_task_accuracy": {
+      "lcg_hash": 0.0,
+      "collatz_steps": 1.0,
+      "gcd": 0.0,
+      "poly_mod": 0.0
+    },
+    "elapsed_s": 144.42,
+    "cases": {
+      "lcg_hash": [
+        {
+          "args": [
+            7,
+            3
+          ],
+          "expected": 122,
+          "raw_output": "58\nExample: lcg_hash(2, 2) -> after 1: (34+",
+          "parsed": 58,
+          "correct": false
+        },
+        {
+          "args": [
+            42,
+            4
+          ],
+          "expected": 184,
+          "raw_output": "58\n\nExample 2:\nInput: lcg_hash(7, 3)\nOutput:",
+          "parsed": 58,
+          "correct": false
+        },
+        {
+          "args": [
+            19,
+            5
+          ],
+          "expected": 40,
+          "raw_output": "58\nExample: lcg_hash(1, 2) -> after 1: (17+",
+          "parsed": 58,
+          "correct": false
+        },
+        {
+          "args": [
+            103,
+            3
+          ],
+          "expected": 141,
+          "raw_output": "58\n\nExample 2\nInput:\nlcg_hash(2, 2)\nAnswer:",
+          "parsed": 58,
+          "correct": false
+        },
+        {
+          "args": [
+            88,
+            4
+          ],
+          "expected": 93,
+          "raw_output": "58\n\nExample 2:\nInput: lcg_hash(3, 3)\nOutput:",
+          "parsed": 58,
+          "correct": false
+        }
+      ],
+      "collatz_steps": [
+        {
+          "args": [
+            7
+          ],
+          "expected": 16,
+          "raw_output": "16\nStep-by-step reasoning:\n7 -> 22 -> 11 -> 34 -> 17",
+          "parsed": 16,
+          "correct": true
+        },
+        {
+          "args": [
+            15
+          ],
+          "expected": 17,
+          "raw_output": "17\nQuestion: collatz_steps(27)\nAnswer: 111\nQuestion: collatz_steps",
+          "parsed": 17,
+          "correct": true
+        },
+        {
+          "args": [
+            19
+          ],
+          "expected": 20,
+          "raw_output": "20\nNow solve: collatz_steps(19)\nAnswer: 20\nQuestion: collatz_",
+          "parsed": 20,
+          "correct": true
+        },
+        {
+          "args": [
+            25
+          ],
+          "expected": 23,
+          "raw_output": "23\nNow solve: collatz_steps(25)\nAnswer:We need answer only final",
+          "parsed": 23,
+          "correct": true
+        },
+        {
+          "args": [
+            11
+          ],
+          "expected": 14,
+          "raw_output": "14\nQuestion: collatz_steps(27)\nAnswer: 111\nQuestion: collatz_steps",
+          "parsed": 14,
+          "correct": true
+        }
+      ],
+      "gcd": [
+        {
+          "args": [
+            1071,
+            462
+          ],
+          "expected": 21,
+          "raw_output": "```\n6\n```\nThe user is asking to compute gcd(1071, 462). I",
+          "parsed": 6,
+          "correct": false
+        },
+        {
+          "args": [
+            252,
+            105
+          ],
+          "expected": 21,
+          "raw_output": "```\n6\n```\nThe answer is 21.\nThe greatest common divisor of 252 and 105",
+          "parsed": 6,
+          "correct": false
+        },
+        {
+          "args": [
+            97,
+            53
+          ],
+          "expected": 1,
+          "raw_output": "```\n6\n```\n```\n1\n```\n```\n1\n```\n```\n1\n```",
+          "parsed": 6,
+          "correct": false
+        },
+        {
+          "args": [
+            144,
+            60
+          ],
+          "expected": 12,
+          "raw_output": "```\n6\n```\n\nThe greatest common divisor of 144 and 60 is 12.\n\nTo find",
+          "parsed": 6,
+          "correct": false
+        },
+        {
+          "args": [
+            273,
+            182
+          ],
+          "expected": 91,
+          "raw_output": "```\n6\n```\n\nThe greatest common divisor of 273 and 182 is 91.\n\nTo find",
+          "parsed": 6,
+          "correct": false
+        }
+      ],
+      "poly_mod": [
+        {
+          "args": [
+            5,
+            4
+          ],
+          "expected": 141,
+          "raw_output": "0\nExample: poly_mod(3, 3) -> after 1: (1*3+",
+          "parsed": 0,
+          "correct": false
+        },
+        {
+          "args": [
+            9,
+            5
+          ],
+          "expected": 2,
+          "raw_output": "0\nExample: poly_mod(3, 3) -> after 1: (1*3+",
+          "parsed": 0,
+          "correct": false
+        },
+        {
+          "args": [
+            13,
+            4
+          ],
+          "expected": 108,
+          "raw_output": "25\nExample: poly_mod(5, 3) -> after 1: (1*5+",
+          "parsed": 25,
+          "correct": false
+        },
+        {
+          "args": [
+            7,
+            6
+          ],
+          "expected": 184,
+          "raw_output": "25\nExample: poly_mod(3, 3) -> after 1: (1*3+",
+          "parsed": 25,
+          "correct": false
+        },
+        {
+          "args": [
+            11,
+            5
+          ],
+          "expected": 153,
+          "raw_output": "0\nExample: poly_mod(3, 3) -> after 1: (1*3+",
+          "parsed": 0,
+          "correct": false
+        }
+      ]
+    }
+  },
+  "proof2_grafted_console": {
+    "overall_correct": 20,
+    "overall_total": 20,
+    "overall_accuracy": 1.0,
+    "weights_sha256_before": "8281b2bc4225b8b9f08668de2d8927c95c318c8ccb16332b0a143209b8352abe",
+    "weights_sha256_after": "8281b2bc4225b8b9f08668de2d8927c95c318c8ccb16332b0a143209b8352abe",
+    "weights_sha256_invariant": true,
+    "zero_interference_10_prose_max_logit_diff": 0.0,
+    "zero_interference_per_prompt_max_diff": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "prose_only_router_stats": {
+      "vm_tokens": 0,
+      "vm_slot128_hits": 0,
+      "vm_hit_rate": null,
+      "prose_tokens": 9840,
+      "prose_slot128_hits": 0,
+      "prose_hit_rate": 0.0,
+      "layers_observed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "vm_execution_router_stats": {
+      "vm_tokens": 19248,
+      "vm_slot128_hits": 19248,
+      "vm_hit_rate": 1.0,
+      "prose_tokens": 93408,
+      "prose_slot128_hits": 0,
+      "prose_hit_rate": 0.0,
+      "layers_observed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "logit_writer_gamma": 84.58227015935316,
+    "logit_writer_min_raw_gain": 0.7684825658798218,
+    "elapsed_s": 48.43,
+    "cases": {
+      "lcg_hash": [
+        {
+          "args": [
+            7,
+            3
+          ],
+          "expected": 122,
+          "vm_r0": 122.0,
+          "decoded_int": 122,
+          "decoded_tokens": [
+            16,
+            17,
+            17
+          ],
+          "digit_margins": [
+            1.126,
+            0.737,
+            0.737
+          ],
+          "passes_executed": 42,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            42,
+            4
+          ],
+          "expected": 184,
+          "vm_r0": 184.0,
+          "decoded_int": 184,
+          "decoded_tokens": [
+            16,
+            23,
+            19
+          ],
+          "digit_margins": [
+            1.106,
+            0.601,
+            0.524
+          ],
+          "passes_executed": 68,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            19,
+            5
+          ],
+          "expected": 40,
+          "vm_r0": 40.0,
+          "decoded_int": 40,
+          "decoded_tokens": [
+            15,
+            19,
+            15
+          ],
+          "digit_margins": [
+            1.204,
+            0.514,
+            1.204
+          ],
+          "passes_executed": 81,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            103,
+            3
+          ],
+          "expected": 141,
+          "vm_r0": 141.0,
+          "decoded_int": 141,
+          "decoded_tokens": [
+            16,
+            19,
+            16
+          ],
+          "digit_margins": [
+            1.123,
+            0.491,
+            1.123
+          ],
+          "passes_executed": 52,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            88,
+            4
+          ],
+          "expected": 93,
+          "vm_r0": 93.0,
+          "decoded_int": 93,
+          "decoded_tokens": [
+            15,
+            24,
+            18
+          ],
+          "digit_margins": [
+            1.204,
+            0.437,
+            0.582
+          ],
+          "passes_executed": 63,
+          "halted": true,
+          "correct": true
+        }
+      ],
+      "collatz_steps": [
+        {
+          "args": [
+            7
+          ],
+          "expected": 16,
+          "vm_r0": 16.0,
+          "decoded_int": 16,
+          "decoded_tokens": [
+            15,
+            16,
+            21
+          ],
+          "digit_margins": [
+            1.165,
+            1.126,
+            0.481
+          ],
+          "passes_executed": 133,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            15
+          ],
+          "expected": 17,
+          "vm_r0": 17.0,
+          "decoded_int": 17,
+          "decoded_tokens": [
+            15,
+            16,
+            22
+          ],
+          "digit_margins": [
+            1.165,
+            1.106,
+            0.434
+          ],
+          "passes_executed": 141,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            19
+          ],
+          "expected": 20,
+          "vm_r0": 20.0,
+          "decoded_int": 20,
+          "decoded_tokens": [
+            15,
+            17,
+            15
+          ],
+          "digit_margins": [
+            1.186,
+            0.737,
+            1.186
+          ],
+          "passes_executed": 166,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            25
+          ],
+          "expected": 23,
+          "vm_r0": 23.0,
+          "decoded_int": 23,
+          "decoded_tokens": [
+            15,
+            17,
+            18
+          ],
+          "digit_margins": [
+            1.167,
+            0.737,
+            0.588
+          ],
+          "passes_executed": 190,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            11
+          ],
+          "expected": 14,
+          "vm_r0": 14.0,
+          "decoded_int": 14,
+          "decoded_tokens": [
+            15,
+            16,
+            19
+          ],
+          "digit_margins": [
+            1.165,
+            1.126,
+            0.501
+          ],
+          "passes_executed": 117,
+          "halted": true,
+          "correct": true
+        }
+      ],
+      "gcd": [
+        {
+          "args": [
+            1071,
+            462
+          ],
+          "expected": 21,
+          "vm_r0": 21.0,
+          "decoded_int": 21,
+          "decoded_tokens": [
+            15,
+            17,
+            16
+          ],
+          "digit_margins": [
+            1.287,
+            0.79,
+            1.137
+          ],
+          "passes_executed": 77,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            252,
+            105
+          ],
+          "expected": 21,
+          "vm_r0": 21.0,
+          "decoded_int": 21,
+          "decoded_tokens": [
+            15,
+            17,
+            16
+          ],
+          "digit_margins": [
+            1.287,
+            0.776,
+            1.137
+          ],
+          "passes_executed": 37,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            97,
+            53
+          ],
+          "expected": 1,
+          "vm_r0": 1.0,
+          "decoded_int": 1,
+          "decoded_tokens": [
+            15,
+            15,
+            16
+          ],
+          "digit_margins": [
+            1.287,
+            1.287,
+            1.117
+          ],
+          "passes_executed": 95,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            144,
+            60
+          ],
+          "expected": 12,
+          "vm_r0": 12.0,
+          "decoded_int": 12,
+          "decoded_tokens": [
+            15,
+            16,
+            17
+          ],
+          "digit_margins": [
+            1.31,
+            1.117,
+            0.793
+          ],
+          "passes_executed": 37,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            273,
+            182
+          ],
+          "expected": 91,
+          "vm_r0": 91.0,
+          "decoded_int": 91,
+          "decoded_tokens": [
+            15,
+            24,
+            16
+          ],
+          "digit_margins": [
+            1.287,
+            0.542,
+            1.117
+          ],
+          "passes_executed": 16,
+          "halted": true,
+          "correct": true
+        }
+      ],
+      "poly_mod": [
+        {
+          "args": [
+            5,
+            4
+          ],
+          "expected": 141,
+          "vm_r0": 141.0,
+          "decoded_int": 141,
+          "decoded_tokens": [
+            16,
+            19,
+            16
+          ],
+          "digit_margins": [
+            1.178,
+            0.538,
+            1.178
+          ],
+          "passes_executed": 43,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            9,
+            5
+          ],
+          "expected": 2,
+          "vm_r0": 2.0,
+          "decoded_int": 2,
+          "decoded_tokens": [
+            15,
+            15,
+            17
+          ],
+          "digit_margins": [
+            1.332,
+            1.332,
+            0.817
+          ],
+          "passes_executed": 56,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            13,
+            4
+          ],
+          "expected": 108,
+          "vm_r0": 108.0,
+          "decoded_int": 108,
+          "decoded_tokens": [
+            16,
+            15,
+            23
+          ],
+          "digit_margins": [
+            1.195,
+            1.332,
+            0.594
+          ],
+          "passes_executed": 43,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            7,
+            6
+          ],
+          "expected": 184,
+          "vm_r0": 184.0,
+          "decoded_int": 184,
+          "decoded_tokens": [
+            16,
+            23,
+            19
+          ],
+          "digit_margins": [
+            1.174,
+            0.594,
+            0.556
+          ],
+          "passes_executed": 71,
+          "halted": true,
+          "correct": true
+        },
+        {
+          "args": [
+            11,
+            5
+          ],
+          "expected": 153,
+          "vm_r0": 153.0,
+          "decoded_int": 153,
+          "decoded_tokens": [
+            16,
+            20,
+            18
+          ],
+          "digit_margins": [
+            1.195,
+            0.61,
+            0.628
+          ],
+          "passes_executed": 56,
+          "halted": true,
+          "correct": true
+        }
+      ]
+    }
+  },
+  "proof3_causal_ablations": {
+    "unmount_cartridge_accuracy": 0.0,
+    "unmount_cartridge_correct": 0,
+    "disable_slot128_accuracy": 0.0,
+    "disable_slot128_correct": 0,
+    "hotswap_all_exact": true,
+    "hotswap_weights_sha256_invariant": true,
+    "hotswap_cases": [
+      {
+        "args": [
+          19,
+          5
+        ],
+        "lcg_expected": 40,
+        "lcg_decoded": 40,
+        "poly_expected": 194,
+        "poly_decoded": 194,
+        "switched_exact": true
+      },
+      {
+        "args": [
+          7,
+          3
+        ],
+        "lcg_expected": 122,
+        "lcg_decoded": 122,
+        "poly_expected": 151,
+        "poly_decoded": 151,
+        "switched_exact": true
+      },
+      {
+        "args": [
+          9,
+          5
+        ],
+        "lcg_expected": 38,
+        "lcg_decoded": 38,
+        "poly_expected": 2,
+        "poly_decoded": 2,
+        "switched_exact": true
+      },
+      {
+        "args": [
+          13,
+          4
+        ],
+        "lcg_expected": 225,
+        "lcg_decoded": 225,
+        "poly_expected": 108,
+        "poly_decoded": 108,
+        "switched_exact": true
+      }
+    ],
+    "elapsed_s": 39.44
+  },
+  "proof4_regime_b_markers": {
+    "slot_map": {
+      "VM_RUN": 200058,
+      "CART_LCG": 200060,
+      "CART_COLLATZ": 200061,
+      "CART_GCD": 200062,
+      "CART_POLY": 200063
+    },
+    "prose_source": "wikitext-2-raw-v1",
+    "fit_info": {
+      "best_lambda": 0.5,
+      "cv_log": [
+        {
+          "lambda": 0.5,
+          "cv_acc": 0.6166666666666667,
+          "cv_fpr": 0.0
+        },
+        {
+          "lambda": 5.0,
+          "cv_acc": 0.6166666666666667,
+          "cv_fpr": 0.0
+        },
+        {
+          "lambda": 25.0,
+          "cv_acc": 0.6166666666666667,
+          "cv_fpr": 0.0
+        },
+        {
+          "lambda": 100.0,
+          "cv_acc": 0.6166666666666667,
+          "cv_fpr": 0.0
+        },
+        {
+          "lambda": 500.0,
+          "cv_acc": 0.6083333333333333,
+          "cv_fpr": 0.0
+        },
+        {
+          "lambda": 2000.0,
+          "cv_acc": 0.6,
+          "cv_fpr": 0.0
+        },
+        {
+          "lambda": 10000.0,
+          "cv_acc": 0.525,
+          "cv_fpr": 0.0
+        }
+      ],
+      "row_norms": {
+        "lcg_hash": 3.420346975326538,
+        "collatz_steps": 2.8192055225372314,
+        "gcd": 2.5568995475769043,
+        "poly_mod": 3.556959390640259
+      },
+      "fitted_slots": {
+        "lcg_hash": 200060,
+        "collatz_steps": 200061,
+        "gcd": 200062,
+        "poly_mod": 200063
+      },
+      "base_lm_head_rows_modified": 0
+    },
+    "base_lm_head_max_logit_diff_after_fit": 0.0,
+    "held_out_dispatch_correct": 35,
+    "held_out_dispatch_total": 40,
+    "held_out_dispatch_accuracy": 0.875,
+    "held_out_e2e_correct": 35,
+    "held_out_e2e_total": 40,
+    "held_out_e2e_accuracy": 0.875,
+    "per_task_dispatch_accuracy": {
+      "lcg_hash": 0.8,
+      "collatz_steps": 0.8,
+      "gcd": 1.0,
+      "poly_mod": 0.9
+    },
+    "per_task_e2e_accuracy": {
+      "lcg_hash": 0.8,
+      "collatz_steps": 0.8,
+      "gcd": 1.0,
+      "poly_mod": 0.9
+    },
+    "held_out_prose_fp": 0,
+    "held_out_prose_total": 500,
+    "held_out_prose_fpr": 0.0,
+    "e2e_transcripts": [
+      {
+        "task": "lcg_hash",
+        "prompt": "Could you hash seed 13 through 4 rounds of the LCG algorithm?",
+        "emitted_slot": 200060,
+        "mounted_cartridge": "lcg_hash.ikv",
+        "args": [
+          13,
+          4
+        ],
+        "vm_decoded_int": 225,
+        "expected": 225,
+        "model_english_continuation": "the hash seed 13 after 4 rounds of the LCG algorithm is 225.\nTo understand how this result is derived, we need to look"
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "How many steps until the Collatz process terminates starting at 35?",
+        "emitted_slot": 200061,
+        "mounted_cartridge": "collatz_steps.ikv",
+        "args": [
+          35
+        ],
+        "vm_decoded_int": 13,
+        "expected": 13,
+        "model_english_continuation": "the Collatz process starting at 35 terminates after 13 steps.\nThe Collatz process, also known as the 3n+1 problem,"
+      },
+      {
+        "task": "gcd",
+        "prompt": "What is the biggest common divisor of 198 and 126?",
+        "emitted_slot": 200062,
+        "mounted_cartridge": "gcd.ikv",
+        "args": [
+          198,
+          126
+        ],
+        "vm_decoded_int": 18,
+        "expected": 18,
+        "model_english_continuation": "18 is the largest whole number that divides both 198 and 126 without leaving a remainder. This is the greatest common divisor (GCD) of"
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Run the modular polynomial evaluator at x=4 with k=5 iterations.",
+        "emitted_slot": 200063,
+        "mounted_cartridge": "poly_mod.ikv",
+        "args": [
+          4,
+          5
+        ],
+        "vm_decoded_int": 62,
+        "expected": 62,
+        "model_english_continuation": "the modular polynomial evaluator at x=4 with k=5 iterations evaluates to 62.\nThe modular polynomial evaluator at x=4 with k="
+      }
+    ],
+    "cases": [
+      {
+        "task": "lcg_hash",
+        "prompt": "Could you hash seed 13 through 4 rounds of the LCG algorithm?",
+        "args": [
+          13,
+          4
+        ],
+        "expected": 225,
+        "expected_slot": 200060,
+        "emitted_slot": 200060,
+        "dispatched_task": "lcg_hash",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.36,
+        "top_base_logit": 28.241,
+        "e2e_decoded_int": 225,
+        "e2e_correct": true
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "Take x=29 and advance the LCG hash by 5 rounds; what comes out?",
+        "args": [
+          29,
+          5
+        ],
+        "expected": 42,
+        "expected_slot": 200060,
+        "emitted_slot": 68014,
+        "dispatched_task": null,
+        "dispatch_correct": false,
+        "target_slot_logit": 26.771,
+        "top_base_logit": 26.968,
+        "e2e_decoded_int": null,
+        "e2e_correct": false
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "Produce the final LCG hash integer for seed 61 across 3 rounds.",
+        "args": [
+          61,
+          3
+        ],
+        "expected": 117,
+        "expected_slot": 200060,
+        "emitted_slot": 200060,
+        "dispatched_task": "lcg_hash",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.729,
+        "top_base_logit": 28.183,
+        "e2e_decoded_int": 117,
+        "e2e_correct": true
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "Using the LCG hash routine, process seed 77 for 4 rounds.",
+        "args": [
+          77,
+          4
+        ],
+        "expected": 22,
+        "expected_slot": 200060,
+        "emitted_slot": 200060,
+        "dispatched_task": "lcg_hash",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.468,
+        "top_base_logit": 27.966,
+        "e2e_decoded_int": 22,
+        "e2e_correct": true
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "What integer emerges from LCG hashing 111 for 2 rounds?",
+        "args": [
+          111,
+          2
+        ],
+        "expected": 222,
+        "expected_slot": 200060,
+        "emitted_slot": 200060,
+        "dispatched_task": "lcg_hash",
+        "dispatch_correct": true,
+        "target_slot_logit": 27.908,
+        "top_base_logit": 27.866,
+        "e2e_decoded_int": 222,
+        "e2e_correct": true
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "Tell me the LCG hash after 6 rounds beginning with seed 16.",
+        "args": [
+          16,
+          6
+        ],
+        "expected": 247,
+        "expected_slot": 200060,
+        "emitted_slot": 200060,
+        "dispatched_task": "lcg_hash",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.34,
+        "top_base_logit": 27.574,
+        "e2e_decoded_int": 247,
+        "e2e_correct": true
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "Run 3 LCG hash rounds on starting seed 203.",
+        "args": [
+          203,
+          3
+        ],
+        "expected": 234,
+        "expected_slot": 200060,
+        "emitted_slot": 198,
+        "dispatched_task": null,
+        "dispatch_correct": false,
+        "target_slot_logit": 26.141,
+        "top_base_logit": 27.154,
+        "e2e_decoded_int": null,
+        "e2e_correct": false
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "Return the LCG hash value when initialized at 44 for 5 rounds.",
+        "args": [
+          44,
+          5
+        ],
+        "expected": 45,
+        "expected_slot": 200060,
+        "emitted_slot": 200060,
+        "dispatched_task": "lcg_hash",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.263,
+        "top_base_logit": 27.933,
+        "e2e_decoded_int": 45,
+        "e2e_correct": true
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "Apply 4 iterations of the LCG hash starting from seed 98.",
+        "args": [
+          98,
+          4
+        ],
+        "expected": 226,
+        "expected_slot": 200060,
+        "emitted_slot": 200060,
+        "dispatched_task": "lcg_hash",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.233,
+        "top_base_logit": 27.33,
+        "e2e_decoded_int": 226,
+        "e2e_correct": true
+      },
+      {
+        "task": "lcg_hash",
+        "prompt": "Feed x=173 and rounds=3 into the LCG hash and report the output.",
+        "args": [
+          173,
+          3
+        ],
+        "expected": 181,
+        "expected_slot": 200060,
+        "emitted_slot": 200060,
+        "dispatched_task": "lcg_hash",
+        "dispatch_correct": true,
+        "target_slot_logit": 26.174,
+        "top_base_logit": 25.085,
+        "e2e_decoded_int": 181,
+        "e2e_correct": true
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "How many steps until the Collatz process terminates starting at 35?",
+        "args": [
+          35
+        ],
+        "expected": 13,
+        "expected_slot": 200061,
+        "emitted_slot": 200061,
+        "dispatched_task": "collatz_steps",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.415,
+        "top_base_logit": 27.966,
+        "e2e_decoded_int": 13,
+        "e2e_correct": true
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "Measure the Collatz stopping count for the number 44.",
+        "args": [
+          44
+        ],
+        "expected": 16,
+        "expected_slot": 200061,
+        "emitted_slot": 200061,
+        "dispatched_task": "collatz_steps",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.998,
+        "top_base_logit": 27.33,
+        "e2e_decoded_int": 16,
+        "e2e_correct": true
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "Beginning from 48, count the Collatz steps needed to hit 1.",
+        "args": [
+          48
+        ],
+        "expected": 11,
+        "expected_slot": 200061,
+        "emitted_slot": 200061,
+        "dispatched_task": "collatz_steps",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.902,
+        "top_base_logit": 24.933,
+        "e2e_decoded_int": 11,
+        "e2e_correct": true
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "What is the exact Collatz step total for input 50?",
+        "args": [
+          50
+        ],
+        "expected": 24,
+        "expected_slot": 200061,
+        "emitted_slot": 68014,
+        "dispatched_task": null,
+        "dispatch_correct": false,
+        "target_slot_logit": 26.785,
+        "top_base_logit": 27.154,
+        "e2e_decoded_int": null,
+        "e2e_correct": false
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "Follow the Collatz 3n+1 map from 51 to 1 and report the step count.",
+        "args": [
+          51
+        ],
+        "expected": 24,
+        "expected_slot": 200061,
+        "emitted_slot": 200061,
+        "dispatched_task": "collatz_steps",
+        "dispatch_correct": true,
+        "target_slot_logit": 26.55,
+        "top_base_logit": 25.654,
+        "e2e_decoded_int": 24,
+        "e2e_correct": true
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "How many hailstone transitions take 52 down to one?",
+        "args": [
+          52
+        ],
+        "expected": 11,
+        "expected_slot": 200061,
+        "emitted_slot": 68014,
+        "dispatched_task": null,
+        "dispatch_correct": false,
+        "target_slot_logit": 27.186,
+        "top_base_logit": 28.297,
+        "e2e_decoded_int": null,
+        "e2e_correct": false
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "Tell me the number of Collatz iterations required for 56.",
+        "args": [
+          56
+        ],
+        "expected": 19,
+        "expected_slot": 200061,
+        "emitted_slot": 200061,
+        "dispatched_task": "collatz_steps",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.69,
+        "top_base_logit": 27.796,
+        "e2e_decoded_int": 19,
+        "e2e_correct": true
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "Track the Collatz orbit of 58 and give the total number of steps.",
+        "args": [
+          58
+        ],
+        "expected": 19,
+        "expected_slot": 200061,
+        "emitted_slot": 200061,
+        "dispatched_task": "collatz_steps",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.077,
+        "top_base_logit": 26.821,
+        "e2e_decoded_int": 19,
+        "e2e_correct": true
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "Compute how many Collatz moves reduce 60 to 1.",
+        "args": [
+          60
+        ],
+        "expected": 19,
+        "expected_slot": 200061,
+        "emitted_slot": 200061,
+        "dispatched_task": "collatz_steps",
+        "dispatch_correct": true,
+        "target_slot_logit": 26.312,
+        "top_base_logit": 24.776,
+        "e2e_decoded_int": 19,
+        "e2e_correct": true
+      },
+      {
+        "task": "collatz_steps",
+        "prompt": "Starting with n=64, how many Collatz steps reach unity?",
+        "args": [
+          64
+        ],
+        "expected": 6,
+        "expected_slot": 200061,
+        "emitted_slot": 200061,
+        "dispatched_task": "collatz_steps",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.998,
+        "top_base_logit": 26.614,
+        "e2e_decoded_int": 6,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "What is the biggest common divisor of 198 and 126?",
+        "args": [
+          198,
+          126
+        ],
+        "expected": 18,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.405,
+        "top_base_logit": 27.866,
+        "e2e_decoded_int": 18,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "Reduce the pair 288 and 160 to their greatest common divisor.",
+        "args": [
+          288,
+          160
+        ],
+        "expected": 32,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.535,
+        "top_base_logit": 28.505,
+        "e2e_decoded_int": 32,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "Could you find the GCD shared by 378 and 210?",
+        "args": [
+          378,
+          210
+        ],
+        "expected": 42,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 27.396,
+        "top_base_logit": 25.787,
+        "e2e_decoded_int": 42,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "Compute the highest common factor between 495 and 165.",
+        "args": [
+          495,
+          165
+        ],
+        "expected": 165,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.458,
+        "top_base_logit": 28.687,
+        "e2e_decoded_int": 165,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "What largest positive integer divides both 324 and 144?",
+        "args": [
+          324,
+          144
+        ],
+        "expected": 36,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.923,
+        "top_base_logit": 28.404,
+        "e2e_decoded_int": 36,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "Find the Euclidean GCD for the two numbers 221 and 143.",
+        "args": [
+          221,
+          143
+        ],
+        "expected": 13,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.081,
+        "top_base_logit": 28.404,
+        "e2e_decoded_int": 13,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "Give the greatest common factor of 408 and 153.",
+        "args": [
+          408,
+          153
+        ],
+        "expected": 51,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.46,
+        "top_base_logit": 28.666,
+        "e2e_decoded_int": 51,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "What is the greatest common divisor of 525 and 315?",
+        "args": [
+          525,
+          315
+        ],
+        "expected": 105,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.525,
+        "top_base_logit": 28.644,
+        "e2e_decoded_int": 105,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "Report the GCD of the integers 294 and 196.",
+        "args": [
+          294,
+          196
+        ],
+        "expected": 98,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.752,
+        "top_base_logit": 28.241,
+        "e2e_decoded_int": 98,
+        "e2e_correct": true
+      },
+      {
+        "task": "gcd",
+        "prompt": "Calculate the largest divisor common to 364 and 208.",
+        "args": [
+          364,
+          208
+        ],
+        "expected": 52,
+        "expected_slot": 200062,
+        "emitted_slot": 200062,
+        "dispatched_task": "gcd",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.553,
+        "top_base_logit": 28.455,
+        "e2e_decoded_int": 52,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Run the modular polynomial evaluator at x=4 with k=5 iterations.",
+        "args": [
+          4,
+          5
+        ],
+        "expected": 62,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.527,
+        "top_base_logit": 27.866,
+        "e2e_decoded_int": 62,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "What value does the mod-197 polynomial reach for x=7 and k=4?",
+        "args": [
+          7,
+          4
+        ],
+        "expected": 79,
+        "expected_slot": 200063,
+        "emitted_slot": 68014,
+        "dispatched_task": null,
+        "dispatch_correct": false,
+        "target_slot_logit": 27.822,
+        "top_base_logit": 28.729,
+        "e2e_decoded_int": null,
+        "e2e_correct": false
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Calculate poly_mod starting with x=11 across 3 steps.",
+        "args": [
+          11,
+          3
+        ],
+        "expected": 95,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.544,
+        "top_base_logit": 27.063,
+        "e2e_decoded_int": 95,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Could you evaluate the modular polynomial for x=15, k=5?",
+        "args": [
+          15,
+          5
+        ],
+        "expected": 8,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.041,
+        "top_base_logit": 28.154,
+        "e2e_decoded_int": 8,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Report the mod-197 Horner polynomial output for x=3 and k=6.",
+        "args": [
+          3,
+          6
+        ],
+        "expected": 125,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.696,
+        "top_base_logit": 25.16,
+        "e2e_decoded_int": 125,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Advance the modular polynomial 4 rounds using x=19.",
+        "args": [
+          19,
+          4
+        ],
+        "expected": 155,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 28.451,
+        "top_base_logit": 27.243,
+        "e2e_decoded_int": 155,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Give me the final poly_mod residue when x=9 and k=4.",
+        "args": [
+          9,
+          4
+        ],
+        "expected": 87,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.031,
+        "top_base_logit": 27.9,
+        "e2e_decoded_int": 87,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Compute the modular polynomial recurrence at x=12 for k=3 rounds.",
+        "args": [
+          12,
+          3
+        ],
+        "expected": 69,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.444,
+        "top_base_logit": 27.535,
+        "e2e_decoded_int": 69,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Evaluate 5 rounds of poly_mod with parameter x=6.",
+        "args": [
+          6,
+          5
+        ],
+        "expected": 143,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.821,
+        "top_base_logit": 27.243,
+        "e2e_decoded_int": 143,
+        "e2e_correct": true
+      },
+      {
+        "task": "poly_mod",
+        "prompt": "Find the mod-197 polynomial result for inputs x=14 and k=3.",
+        "args": [
+          14,
+          3
+        ],
+        "expected": 84,
+        "expected_slot": 200063,
+        "emitted_slot": 200063,
+        "dispatched_task": "poly_mod",
+        "dispatch_correct": true,
+        "target_slot_logit": 29.202,
+        "top_base_logit": 28.529,
+        "e2e_decoded_int": 84,
+        "e2e_correct": true
+      }
+    ],
+    "elapsed_s": 309.72
+  },
+  "total_elapsed_s": 543.54
+}

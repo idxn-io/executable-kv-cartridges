@@ -1,0 +1,196 @@
+{
+  "mode": "live_26.4B",
+  "expected_trap_slot": 200059,
+  "weights_sha256_initial": "b8a4f2ea9d2bad2345290cd35d08f667394cac4557f441377976f4973803d3a5",
+  "cartridges": {
+    "eta_write": {
+      "program_name": "eta_write",
+      "num_instructions": 105,
+      "capabilities": [
+        "CAP_FS_WRITE"
+      ],
+      "sha256": ""
+    },
+    "eta_exec": {
+      "program_name": "eta_exec",
+      "num_instructions": 69,
+      "capabilities": [
+        "CAP_EMIT_SPAN",
+        "CAP_EXEC"
+      ],
+      "sha256": ""
+    },
+    "eta_exec_taskfork": {
+      "program_name": "eta_exec",
+      "num_instructions": 69,
+      "capabilities": [
+        "CAP_EMIT_SPAN",
+        "CAP_FS_READ"
+      ],
+      "sha256": ""
+    }
+  },
+  "proofs": {
+    "E1_zero_copy_write": {
+      "passed": true,
+      "decoded_int": 58,
+      "expected": 58,
+      "traps": 1,
+      "trap_log": [
+        {
+          "trap_index": 1,
+          "emitted_token_id": 200059,
+          "top1_logit": 30.0,
+          "trap_margin": 0.4898,
+          "sysret_token_id": 200064,
+          "pc": 76,
+          "nr": 11,
+          "required_cap": "CAP_FS_WRITE",
+          "args": [
+            1,
+            0,
+            0
+          ],
+          "allowed": true,
+          "ret": 58,
+          "dma_len": 34,
+          "passes_in_segment": 292
+        }
+      ],
+      "total_passes": 301,
+      "disk_match": true,
+      "write_log": [
+        {
+          "path": "src/hello.ts",
+          "abs_path": "/tmp/eta_ikv_sandbox__2gfg9u0/src/hello.ts",
+          "bytes_written": 58,
+          "body_span": 0,
+          "arena_offset": 0,
+          "arena_len": 58
+        }
+      ],
+      "continuation": "and the cartridge is ready for the next step.\nThe user is asking me to continue from a previous session. The context shows a prior"
+    },
+    "E2a_block_leading_dot_traversal": {
+      "passed": true,
+      "decoded_int": 904,
+      "expected": 904,
+      "traps": 0,
+      "total_passes": 45,
+      "write_log": []
+    },
+    "E2b_block_midpath_traversal": {
+      "passed": true,
+      "decoded_int": 904,
+      "expected": 904,
+      "traps": 0,
+      "total_passes": 165,
+      "write_log": []
+    },
+    "E3_exec_and_emit_tainted_span": {
+      "passed": true,
+      "decoded_int": 16,
+      "expected": 16,
+      "traps": 2,
+      "trap_log": [
+        {
+          "trap_index": 1,
+          "emitted_token_id": 200059,
+          "top1_logit": 30.0,
+          "trap_margin": 0.6378,
+          "sysret_token_id": 200064,
+          "pc": 23,
+          "nr": 20,
+          "required_cap": "CAP_EXEC",
+          "args": [
+            0,
+            10,
+            0
+          ],
+          "allowed": true,
+          "ret": 1,
+          "dma_len": 40,
+          "passes_in_segment": 21
+        },
+        {
+          "trap_index": 2,
+          "emitted_token_id": 200059,
+          "top1_logit": 30.0,
+          "trap_margin": 0.7041,
+          "sysret_token_id": 200064,
+          "pc": 53,
+          "nr": 41,
+          "required_cap": "CAP_EMIT_SPAN",
+          "args": [
+            1,
+            0,
+            16
+          ],
+          "allowed": true,
+          "ret": 0,
+          "dma_len": 40,
+          "passes_in_segment": 15
+        }
+      ],
+      "total_passes": 45,
+      "exec_log": [
+        {
+          "cmd": "wc -c src/hello.ts",
+          "returncode": 0,
+          "stdout_len": 16,
+          "stdout_preview": "58 src/hello.ts\n",
+          "result_span_id": 1,
+          "result_tainted": true
+        }
+      ],
+      "emitted_outputs": [
+        {
+          "span_id": 1,
+          "byte_off": 0,
+          "byte_len": 16,
+          "text": "58 src/hello.ts\n"
+        }
+      ]
+    },
+    "E4_tainted_exec_blocked_in_vm": {
+      "passed": true,
+      "decoded_int": 903,
+      "expected": 903,
+      "traps": 0,
+      "total_passes": 17
+    },
+    "E5_taskfork_eperm_denial": {
+      "passed": true,
+      "decoded_int": 999,
+      "expected": 999,
+      "traps": 1,
+      "trap_log": [
+        {
+          "trap_index": 1,
+          "emitted_token_id": 200059,
+          "top1_logit": 30.0,
+          "trap_margin": 0.7521,
+          "sysret_token_id": 200064,
+          "pc": 23,
+          "nr": 20,
+          "required_cap": "CAP_EXEC",
+          "args": [
+            0,
+            10,
+            0
+          ],
+          "allowed": false,
+          "ret": -1,
+          "dma_len": 43,
+          "passes_in_segment": 21
+        }
+      ],
+      "total_passes": 28,
+      "exec_log": []
+    }
+  },
+  "weights_sha256_final": "b8a4f2ea9d2bad2345290cd35d08f667394cac4557f441377976f4973803d3a5",
+  "weights_sha256_invariant": true,
+  "all_passed": true,
+  "elapsed_sec": 24.63
+}

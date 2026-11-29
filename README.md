@@ -35,6 +35,7 @@ All live proofs run on the real pretrained `26.4B` BF16 checkpoint (`49.20 GB` V
 | **S2: Live `-EPERM` Denial** | `rogue_reader.ikv` (`CAP_DMA_FETCH` only) attempts `SYS_COMMIT` | **Blocked → `-EPERM (-1)`**, `commit_log = []`, exact **`999`** |
 | **S3: SHA-256 Tamper Gate** | Forged `CAP_COMMIT` header or 1-bit KV payload flip | **Rejected in `2.6 ms`** before model touch |
 | **Frozen Console Invariance** | `weights_sha256` identical across all 6 hot-swapped `.ikv` cartridges | **`6/6` bit-identical** |
+| **Bonus: Context Span Arena Tools (`examples/eta_tools/`)** | Zero-copy `(offset, size)` `eta_write` + taint-gated `eta_exec` + `task`-fork `-EPERM` on same frozen 26.4B console (`results/live_26b_eta_tools_results.json`) | **6/6 exact (`E1–E5`)**, `0` traps on `..` traversal & tainted `exec`, `weights_sha256` identical |
 
 ### Token Economics vs. Standard JSON Tool Calling (Real 200K BPE Tokenizer)
 
@@ -66,13 +67,14 @@ lib/
   llvm_bridge_v2.py          # Standalone LLVM IR -> analytical transformer weights bridge
   weight_compiler.py         # Analytical weight-compilation primitives
 examples/                    # 6 freestanding C programs (compute + syscall/DMA + rogue capability test)
+  eta_tools/                 # Bonus: Context Span Arena zero-copy agent tools (eta_write, eta_exec, taint + -EPERM)
 cartridges/                  # Pre-compiled SHA-256-verified .ikv ROMs matching live 26.4B results
 scripts/
   run_live_inkling_graft.py      # --tiny-cpu-test (CPU, <10s) | --live (26.4B A100/H100)
   run_live_26b_syscall_proof.py  # --tiny-cpu-test (CPU, <10s) | --live (26.4B A100/H100)
   bench_abi_vs_json_tokens.py    # Real-tokenizer JSON vs. .ikv ABI benchmark
   generate_ikv_paper_figs.py     # Regenerate all 4 publication-grade 300-dpi figures
-tests/                       # 61 automated pytest checks (V0001–V0009, Mode B, SYSCALL, DMA, mixed NVFP4/BF16)
+tests/                       # 63 automated pytest checks (V0001–V0009, Mode B, SYSCALL, DMA, Span Arena, NVFP4/BF16)
 results/                     # Verified benchmark & live 26.4B JSON transcripts
 paper/                       # LaTeX source, bibliography, figures, and compiled 21-page PDF
 ```
@@ -86,12 +88,13 @@ Requires Python 3.10+, PyTorch, and `clang` (tested with Clang 18/19; override w
 ```bash
 pip install -r requirements.txt
 
-# 1. Run the full 61-test suite (static verifier V0001–V0009, Mode B console, SYSCALL + NoPE DMA, NVFP4/BF16)
+# 1. Run the full 63-test suite (static verifier V0001–V0009, Mode B console, SYSCALL + NoPE DMA, Span Arena tools, NVFP4/BF16)
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q
 
-# 2. Run CPU smoke tests for both live 26.4B harnesses (requires transformers>=5.24.0 with inkling2_loop)
+# 2. Run CPU smoke tests for the live 26.4B harnesses (requires transformers>=5.24.0 with inkling2_loop)
 python3 scripts/run_live_inkling_graft.py --tiny-cpu-test
 python3 scripts/run_live_26b_syscall_proof.py --tiny-cpu-test
+python3 examples/eta_tools/run_eta_ikv_proto.py --tiny-cpu-test
 
 # 3. Verify a freestanding C cartridge from the CLI
 python3 lib/ikv_clang_driver.py compile examples/fetch_audit_commit.c --opt O1
